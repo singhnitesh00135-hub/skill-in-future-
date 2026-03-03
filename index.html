@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillFuture AI - Career Strategic Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8f9fc;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header-top h1 {
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .input-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-card h2 {
+            color: var(--text);
+            font-size: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="range"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"] {
+            color: var(--text);
+            background: var(--light);
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--text-muted);
+        }
+
+        input[type="range"] {
+            padding: 5px;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, var(--primary), var(--primary)) no-repeat;
+            background-size: 0% 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .range-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .range-value {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-predict {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            flex: 2;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-reset:hover {
+            background: var(--border);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: var(--primary);
+            font-weight: 600;
+            grid-column: 1 / -1;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            display: none;
+            background: #fecaca;
+            color: #991b1b;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #991b1b;
+            grid-column: 1 / -1;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .results-section {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .results-section.active {
+            display: contents;
+        }
+
+        .result-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+            border-top: 4px solid var(--primary);
+        }
+
+        .result-card h3 {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-content {
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .result-content p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .result-content ul {
+            margin-left: 20px;
+            list-style: none;
+        }
+
+        .result-content li {
+            margin-bottom: 12px;
+            color: var(--text);
+            padding-left: 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .badge.high {
+            background: var(--accent);
+        }
+
+        .badge.medium {
+            background: var(--warning);
+        }
+
+        .badge.low {
+            background: var(--danger);
+        }
+
+        /* Growth Meter */
+        .growth-meter {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .meter-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+
+        .meter-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--primary) 0deg,
+                var(--primary) var(--percentage),
+                #e5e7eb var(--percentage),
+                #e5e7eb 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .meter-label {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .forecast-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .company-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .company-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .company-item span {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .skill-gap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-gap-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .skill-gap-icon {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .skill-gap-content {
+            flex: 1;
+        }
+
+        .skill-gap-content strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .skill-gap-content span {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .header-top h1 {
+                font-size: 32px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .input-card {
+                padding: 25px;
+            }
+
+            .meter-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .meter-fill {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header-top">
+            <div>
+                <h1>SkillFuture AI</h1>
+                <p style="color: rgba(255,255,255,0.9); margin-top: 5px;">Career Strategic Dashboard</p>
+            </div>
+            <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+        </div>
+
+        <div class="grid-2">
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="input-card">
+                <h2>📊 Your Profile</h2>
+                
+                <div class="form-group">
+                    <label for="skillsInput">Current Skills</label>
+                    <input 
+                        type="text" 
+                        id="skillsInput" 
+                        placeholder="e.g., Python, JavaScript, Machine Learning, React, AWS"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="experienceSlider">Years of Experience</label>
+                    <input 
+                        type="range" 
+                        id="experienceSlider" 
+                        min="0" 
+                        max="40" 
+                        value="5"
+                    />
+                    <div class="range-display">
+                        <span></span>
+                        <div class="range-value"><span id="experienceValue">5</span> years</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-predict" id="predictBtn">🚀 Predict Future</button>
+                    <button class="btn-reset" id="resetBtn">↻ Reset</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <span class="spinner"></span>
+                Analyzing your career profile...
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="result-card">
+                <h3>📈 Future Forecast (5-Year Outlook)</h3>
+                <div class="result-content">
+                    <div id="outlookContent"></div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>💰 Growth Estimation</h3>
+                <div class="result-content">
+                    <p>Potential salary increase after skill upgrades:</p>
+                    <div class="growth-meter" id="growthMeter">
+                        <div class="meter-circle">
+                            <div class="meter-fill" id="meterFill">
+                                <span id="growthPercentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="meter-label">Estimated Growth</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>🎯 Critical Skill Gaps</h3>
+                <div class="result-content">
+                    <p>Top 3 necessary skills to reach the next level:</p>
+                    <div class="skill-gap-list" id="skillGapsContent"></div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>🏢 Target Companies</h3>
+                <div class="result-content">
+                    <p>Global & Indian companies actively hiring:</p>
+                    <div class="grid-3" id="companiesContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Skills Database
+        const skillsDatabase = {
+            python: {
+                forecast: 'HIGH',
+                growth: 38,
+                gaps: [
+                    { skill: 'AI/Machine Learning', desc: 'Advanced ML frameworks & LLMs' },
+                    { skill: 'Cloud Architecture', desc: 'AWS, Azure, or Google Cloud' },
+                    { skill: 'DevOps & Containerization', desc: 'Docker, Kubernetes, CI/CD' }
+                ],
+                companies: [
+                    { global: 'Google', local: 'India - Google Cloud India' },
+                    { global: 'Microsoft', local: 'India - Microsoft India' },
+                    { global: 'Amazon', local: 'India - AWS India' },
+                    { global: 'Meta', local: 'India - Meta Bangalore' },
+                    { global: 'OpenAI', local: 'India - Various Partners' }
+                ]
+            },
+            javascript: {
+                forecast: 'HIGH',
+                growth: 35,
+                gaps: [
+                    { skill: 'TypeScript & Advanced OOP', desc: 'Strong typing & design patterns' },
+                    { skill: 'Full-Stack Development', desc: 'Backend integration & APIs' },
+                    { skill: 'Web Performance', desc: 'Optimization & monitoring' }
+                ],
+                companies: [
+                    { global: 'Netflix', local: 'India - Flipkart (Walmart)' },
+                    { global: 'Airbnb', local: 'India - OYO Rooms' },
+                    { global: 'Uber', local: 'India - Uber India' },
+                    { global: 'Google', local: 'India - Google India' },
+                    { global: 'Stripe', local: 'India - Razorpay' }
+                ]
+            },
+            'machine learning': {
+                forecast: 'HIGH',
+                growth: 48,
+                gaps: [
+                    { skill: 'LLMs & Prompt Engineering', desc: 'ChatGPT, Claude, GPT-4 APIs' },
+                    { skill: 'MLOps & Deployment', desc: 'Model production & monitoring' },
+                    { skill: 'Distributed Computing', desc: 'Spark, distributed systems' }
+                ],
+                companies: [
+                    { global: 'OpenAI', local: 'India - Research Partners' },
+                    { global: 'Google DeepMind', local: 'India - Google AI India' },
+                    { global: 'Meta AI', local: 'India - Meta Bangalore' },
+                    { global: 'NVIDIA', local: 'India - NVIDIA Bangalore' },
+                    { global: 'Tesla', local: 'India - EV Startups' }
+                ]
+            },
+            'data science': {
+                forecast: 'HIGH',
+                growth: 40,
+                gaps: [
+                    { skill: 'Advanced Statistics', desc: 'Causal inference & experimentation' },
+                    { skill: 'Big Data Technologies', desc: 'Spark, Hadoop, Data Warehousing' },
+                    { skill: 'Business Strategy', desc: 'P&L, KPIs, strategic thinking' }
+                ],
+                companies: [
+                    { global: 'Databricks', local: 'India - Databricks India' },
+                    { global: 'Palantir', local: 'India - Palantir India' },
+                    { global: 'Microsoft', local: 'India - Microsoft India' },
+                    { global: 'Amazon', local: 'India - AWS India' },
+                    { global: 'Meta', local: 'India - Meta Analytics' }
+                ]
+            },
+            react: {
+                forecast: 'HIGH',
+                growth: 36,
+                gaps: [
+                    { skill: 'Next.js & Advanced React', desc: 'SSR, SSG, advanced patterns' },
+                    { skill: 'State Management', desc: 'Redux, Zustand, Recoil at scale' },
+                    { skill: 'Performance Optimization', desc: 'Code splitting & efficient rendering' }
+                ],
+                companies: [
+                    { global: 'Meta', local: 'India - Meta Bangalore' },
+                    { global: 'Netflix', local: 'India - Flipkart' },
+                    { global: 'Airbnb', local: 'India - OYO Rooms' },
+                    { global: 'Google', local: 'India - Google India' },
+                    { global: 'Vercel', local: 'India - Vercel Partners' }
+                ]
+            },
+            'cloud architect': {
+                forecast: 'HIGH',
+                growth: 42,
+                gaps: [
+                    { skill: 'Multi-Cloud Strategy', desc: 'AWS, Azure, GCP expertise' },
+                    { skill: 'Kubernetes & Infrastructure', desc: 'Container orchestration' },
+                    { skill: 'Security & Compliance', desc: 'IAM, encryption, GDPR' }
+                ],
+                companies: [
+                    { global: 'AWS', local: 'India - AWS India' },
+                    { global: 'Microsoft Azure', local: 'India - Microsoft Cloud' },
+                    { global: 'Google Cloud', local: 'India - GCP India' },
+                    { global: 'Salesforce', local: 'India - Salesforce India' },
+                    { global: 'Oracle', local: 'India - Oracle India' }
+                ]
+            },
+            'product management': {
+                forecast: 'MEDIUM',
+                growth: 28,
+                gaps: [
+                    { skill: 'Data-Driven Decision Making', desc: 'Analytics & metrics interpretation' },
+                    { skill: 'AI/ML Integration', desc: 'Understanding AI capabilities' },
+                    { skill: 'User Research & Design', desc: 'Customer empathy & insights' }
+                ],
+                companies: [
+                    { global: 'Google', local: 'India - Google India' },
+                    { global: 'Meta', local: 'India - Meta India' },
+                    { global: 'Amazon', local: 'India - Amazon India' },
+                    { global: 'Microsoft', local: 'India - Microsoft India' },
+                    { global: 'Figma', local: 'India - Design Tools' }
+                ]
+            },
+            'devops': {
+                forecast: 'HIGH',
+                growth: 39,
+                gaps: [
+                    { skill: 'Kubernetes Mastery', desc: 'Advanced K8s & GitOps' },
+                    { skill: 'Infrastructure as Code', desc: 'Terraform, CloudFormation' },
+                    { skill: 'Security & Observability', desc: 'Monitoring, logging, alerting' }
+                ],
+                companies: [
+                    { global: 'HashiCorp', local: 'India - HashiCorp Partners' },
+                    { global: 'Datadog', local: 'India - Datadog India' },
+                    { global: 'Red Hat', local: 'India - Red Hat India' },
+                    { global: 'Atlassian', local: 'India - Atlassian India' },
+                    { global: 'GitLab', local: 'India - GitLab Partners' }
+                ]
+            }
+        };
+
+        const elements = {
+            skillsInput: document.getElementById('skillsInput'),
+            experienceSlider: document.getElementById('experienceSlider'),
+            experienceValue: document.getElementById('experienceValue'),
+            predictBtn: document.getElementById('predictBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            loading: document.getElementById('loading'),
+            resultsSection: document.getElementById('resultsSection'),
+            errorMessage: document.getElementById('errorMessage'),
+            themeToggle: document.getElementById('themeToggle'),
+            meterFill: document.getElementById('meterFill'),
+            outlookContent: document.getElementById('outlookContent'),
+            growthPercentage: document.getElementById('growthPercentage'),
+            skillGapsContent: document.getElementById('skillGapsContent'),
+            companiesContent: document.getElementById('companiesContent')
+        };
+
+        // Dark Mode Toggle
+        let isDarkMode = false;
+        elements.themeToggle.addEventListener('click', function() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.style.colorScheme = isDarkMode ? 'dark' : 'light';
+            
+            if (isDarkMode) {
+                document.documentElement.style.setProperty('--bg', '#1f2937');
+                document.documentElement.style.setProperty('--text', '#f3f4f6');
+                document.documentElement.style.setProperty('--text-muted', '#d1d5db');
+                document.documentElement.style.setProperty('--light', '#374151');
+                document.documentElement.style.setProperty('--border', '#4b5563');
+                elements.themeToggle.textContent = '☀️ Light Mode';
+            } else {
+                document.documentElement.style.setProperty('--bg', '#ffffff');
+                document.documentElement.style.setProperty('--text', '#1f2937');
+                document.documentElement.style.setProperty('--text-muted', '#6b7280');
+                document.documentElement.style.setProperty('--light', '#f8f9fc');
+                document.documentElement.style.setProperty('--border', '#e5e7eb');
+                elements.themeToggle.textContent = '🌙 Dark Mode';
+            }
+        });
+
+        // Update experience value display
+        elements.experienceSlider.addEventListener('input', function() {
+            elements.experienceValue.textContent = this.value;
+        });
+
+        // Reset functionality
+        elements.resetBtn.addEventListener('click', function() {
+            elements.skillsInput.value = '';
+            elements.experienceSlider.value = 5;
+            elements.experienceValue.textContent = '5';
+            elements.resultsSection.classList.remove('active');
+            elements.errorMessage.classList.remove('active');
+            elements.loading.style.display = 'none';
+        });
+
+        // Predict functionality
+        elements.predictBtn.addEventListener('click', function() {
+            const skills = elements.skillsInput.value.trim().toLowerCase();
+            const experience = parseInt(elements.experienceSlider.value);
+
+            // Validate input
+            elements.errorMessage.classList.remove('active');
+            if (!skills) {
+                showError('Please enter at least one skill to continue.');
+                return;
+            }
+
+            // Show loading state
+            elements.loading.style.display = 'block';
+            elements.resultsSection.classList.remove('active');
+
+            // Simulate API call with timeout
+            setTimeout(() => {
+                elements.loading.style.display = 'none';
+                generatePrediction(skills, experience);
+                elements.resultsSection.classList.add('active');
+                window.scrollTo({ top: document.querySelector('.results-section').offsetTop - 100, behavior: 'smooth' });
+            }, 1500);
+        });
+
+        function showError(message) {
+            elements.errorMessage.textContent = message;
+            elements.errorMessage.classList.add('active');
+        }
+
+        function generatePrediction(skills, experience) {
+            // Find matching skill from database
+            let matchedSkill = null;
+            for (let key in skillsDatabase) {
+                if (skills.includes(key)) {
+                    matchedSkill = skillsDatabase[key];
+                    break;
+                }
+            }
+
+            // Use matched data or generate default prediction
+            if (!matchedSkill) {
+                matchedSkill = {
+                    forecast: 'MEDIUM',
+                    growth: 20 + Math.floor(Math.random() * 20),
+                    gaps: [
+                        { skill: 'Industry-Specific Certifications', desc: 'Validate expertise formally' },
+                        { skill: 'Leadership & Communication', desc: 'Soft skills for senior roles' },
+                        { skill: 'Emerging Technologies', desc: 'Stay ahead of the curve' }
+                    ],
+                    companies: [
+                        { global: 'Accenture', local: 'India - Accenture India' },
+                        { global: 'Google', local: 'India - Google India' },
+                        { global: 'Microsoft', local: 'India - Microsoft India' },
+                        { global: 'Amazon', local: 'India - Amazon India' },
+                        { global: 'Deloitte', local: 'India - Deloitte India' }
+                    ]
+                };
+            }
+
+            // Adjust growth based on experience
+            let adjustedGrowth = matchedSkill.growth;
+            if (experience < 2) {
+                adjustedGrowth += 15; // Higher growth potential for beginners
+            } else if (experience > 10) {
+                adjustedGrowth -= 5; // Slightly lower growth for very experienced
+            }
+
+            // Cap at realistic values
+            adjustedGrowth = Math.min(adjustedGrowth, 80);
+
+            // Display Outlook
+            const forecastClass = matchedSkill.forecast.toLowerCase();
+            const forecasts = {
+                high: '📈 Strong & Growing - High demand expected',
+                medium: '📊 Stable - Moderate growth opportunities',
+                low: '📉 Declining - Consider diversifying'
+            };
+
+            elements.outlookContent.innerHTML = `
+                <div class="badge ${forecastClass}">${matchedSkill.forecast} DEMAND</div>
+                <p style="margin-top: 15px; color: var(--text-muted);">${forecasts[forecastClass] || 'Market analysis loading...'}</p>
+                <div class="forecast-badge">Your skills are in active demand for the next 5 years ✨</div>
+            `;
+
+            // Display Growth Meter
+            elements.growthPercentage.textContent = `+${adjustedGrowth}%`;
+            elements.meterFill.style.setProperty('--percentage', `${adjustedGrowth * 3.6}deg`);
+
+            // Display Skill Gaps
+            elements.skillGapsContent.innerHTML = matchedSkill.gaps
+                .map((gap, idx) => `
+                    <div class="skill-gap-item">
+                        <div class="skill-gap-icon">${idx + 1}</div>
+                        <div class="skill-gap-content">
+                            <strong>${gap.skill}</strong>
+                            <span>${gap.desc}</span>
+                        </div>
+                    </div>
+                `)
+                .join('');
+
+            // Display Companies
+            elements.companiesContent.innerHTML = matchedSkill.companies
+                .map(company => `
+                    <div class="company-item">
+                        <strong>🌍 ${company.global}</strong>
+                        <span>🇮🇳 ${company.local}</span>
+                    </div>
+                `)
+                .join('');
+        }
+
+        // Allow Enter key to submit
+        elements.skillsInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                elements.predictBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
